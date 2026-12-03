@@ -1,0 +1,5 @@
+# Upstream packages, as installed by symfony/demo f42980c (composer.lock),
+# the same pins as symfony--symfony-rs parity/packages.tsv.
+# Checked out at upstream/<package> by scripts/fetch-upstream.sh.
+# package	version	reference	repository
+symfony/monolog-bundle	v4.1.0	a22de65db405738364af77310761fdd0dce7a40e	https://github.com/symfony/monolog-bundle.git

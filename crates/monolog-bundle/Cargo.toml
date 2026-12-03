@@ -1,0 +1,10 @@
+[package]
+name = "symfony-monolog-bundle"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of symfony/monolog-bundle"
+
+[lints]
+workspace = true
