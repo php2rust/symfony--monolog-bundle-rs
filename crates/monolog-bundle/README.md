@@ -14,8 +14,14 @@ the code goes on as PHP does after them.
 
 The recorded vectors come from PHP 8.4.27 on a Composer install of
 `oracle/composer.json` (`scripts/record.sh configuration`,
-`tests/data/configuration.json`).
+`tests/data/configuration.json`; `scripts/record.sh services`,
+`tests/data/services.json`).
+
+The service file `config/monolog.php` is embedded under
+`vendor://symfony/monolog-bundle/config` with its Rust port, which the
+`PhpFileLoader` that loads it runs (`config::php_files()`).
 
 | Contract | Source | Evidence |
 |---|---|---|
+| `config/monolog.php` loaded into an empty container leaves upstream's definitions (class, parent, flags, factory, arguments with the named `index_0`, method calls, tags), aliases and parameters, in upstream's order | `config/monolog.php` | 1 recorded container |
 | The `monolog` tree: `use_microseconds`, `timezone`, `channels` and every handler option with upstream's defaults, normalizations (type, `file_permission`, `excluded_http_codes`, `process_psr_3_messages`, Loggly `tags`, `to_email`, the `publisher`/`mongodb`/`elasticsearch`/`redis`/`predis`/`email_prototype` service shorthands, `verbosity_levels`, inclusive/exclusive `channels`), XML plural names, validation rules and messages, the deprecated `predis` option; `YamlReferenceDumper`'s and `XmlReferenceDumper`'s reference of it; `version_compare()` for the `interactive_only` check | `src/DependencyInjection/Configuration.php` | ConfigurationTest (19 of 19); 119 recorded cases, both reference dumps, 672 recorded `version_compare()` results |

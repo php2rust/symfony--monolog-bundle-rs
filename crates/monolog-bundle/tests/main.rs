@@ -14,3 +14,5 @@
 
 mod configuration_recorded;
 mod configuration_test;
+mod dump;
+mod service_files_recorded;

@@ -1,0 +1,856 @@
+[
+    {
+        "file": "monolog.php",
+        "definitions": [
+            {
+                "id": "monolog.logger",
+                "class": null,
+                "parent": "monolog.logger_prototype",
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    [
+                        [
+                            "index_0",
+                            "app"
+                        ]
+                    ]
+                ],
+                "calls": [
+                    "array",
+                    [
+                        [
+                            0,
+                            [
+                                "array",
+                                [
+                                    [
+                                        0,
+                                        "useMicrosecondTimestamps"
+                                    ],
+                                    [
+                                        1,
+                                        [
+                                            "array",
+                                            [
+                                                [
+                                                    0,
+                                                    "%monolog.use_microseconds%"
+                                                ]
+                                            ]
+                                        ]
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    [
+                        [
+                            "monolog.channel_logger",
+                            [
+                                "array",
+                                [
+                                    [
+                                        0,
+                                        [
+                                            "array",
+                                            []
+                                        ]
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    []
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.logger_prototype",
+                "class": "Monolog\\Logger",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": true,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    [
+                        [
+                            0,
+                            [
+                                "abstract",
+                                "channel"
+                            ]
+                        ]
+                    ]
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.chrome_php",
+                "class": "Monolog\\Formatter\\ChromePHPFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.gelf_message",
+                "class": "Monolog\\Formatter\\GelfMessageFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.google",
+                "class": "Monolog\\Formatter\\GoogleCloudLoggingFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.html",
+                "class": "Monolog\\Formatter\\HtmlFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.json",
+                "class": "Monolog\\Formatter\\JsonFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.line",
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.syslog",
+                "class": "Monolog\\Formatter\\SyslogFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.loggly",
+                "class": "Monolog\\Formatter\\LogglyFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.normalizer",
+                "class": "Monolog\\Formatter\\NormalizerFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.scalar",
+                "class": "Monolog\\Formatter\\ScalarFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.wildfire",
+                "class": "Monolog\\Formatter\\WildfireFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.formatter.logstash",
+                "class": "Monolog\\Formatter\\LogstashFormatter",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    [
+                        [
+                            0,
+                            "app"
+                        ]
+                    ]
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.http_client",
+                "class": "Symfony\\Contracts\\HttpClient\\HttpClientInterface",
+                "parent": null,
+                "public": false,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": [
+                    "array",
+                    [
+                        [
+                            0,
+                            "Symfony\\Component\\HttpClient\\HttpClient"
+                        ],
+                        [
+                            1,
+                            "create"
+                        ]
+                    ]
+                ],
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    []
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ],
+                        [
+                            "factory",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            },
+            {
+                "id": "monolog.handler_lifecycle_manager",
+                "class": "Symfony\\Bundle\\MonologBundle\\HandlerLifecycleManager",
+                "parent": null,
+                "public": true,
+                "shared": true,
+                "synthetic": false,
+                "abstract": false,
+                "lazy": false,
+                "autowired": false,
+                "autoconfigured": false,
+                "deprecation": null,
+                "factory": null,
+                "configurator": null,
+                "file": null,
+                "arguments": [
+                    "array",
+                    [
+                        [
+                            0,
+                            [
+                                "abstract",
+                                "Iterator of handler services, populated by AddHandlersToManagerPass"
+                            ]
+                        ]
+                    ]
+                ],
+                "calls": [
+                    "array",
+                    []
+                ],
+                "properties": [
+                    "array",
+                    []
+                ],
+                "tags": [
+                    "array",
+                    []
+                ],
+                "decorated": null,
+                "errors": [],
+                "changes": [
+                    "array",
+                    [
+                        [
+                            "class",
+                            true
+                        ],
+                        [
+                            "public",
+                            true
+                        ]
+                    ]
+                ],
+                "bindings": [
+                    "array",
+                    []
+                ]
+            }
+        ],
+        "aliases": [
+            [
+                "logger",
+                "monolog.logger",
+                false,
+                null
+            ],
+            [
+                "Psr\\Log\\LoggerInterface",
+                "logger",
+                false,
+                null
+            ]
+        ],
+        "parameters": []
+    }
+]

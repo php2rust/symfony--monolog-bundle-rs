@@ -17,6 +17,8 @@ monolog = { workspace = true }
 php-value = { workspace = true }
 symfony-config = { workspace = true }
 symfony-console = { workspace = true }
+symfony-dependency-injection = { workspace = true }
+symfony-finder = { workspace = true }
 
 [dev-dependencies]
 # The unit tests read the recorded vectors.

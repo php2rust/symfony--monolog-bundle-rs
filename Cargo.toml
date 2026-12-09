@@ -18,6 +18,7 @@ php-value = { package = "php2rust-value", git = "https://github.com/php2rust/com
 # php2rust/symfony--symfony-rs, pinned to a commit of its main branch.
 symfony-config = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "c7afcf1913aa6d4e2c613ce6b5ccc245dfc64656" }
 symfony-dependency-injection = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "c7afcf1913aa6d4e2c613ce6b5ccc245dfc64656" }
+symfony-finder = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "c7afcf1913aa6d4e2c613ce6b5ccc245dfc64656" }
 symfony-http-kernel = { git = "https://github.com/php2rust/symfony--symfony-rs", rev = "c7afcf1913aa6d4e2c613ce6b5ccc245dfc64656" }
 symfony-deprecation-contracts = { package = "php2rust-symfony-deprecation-contracts", git = "https://github.com/php2rust/symfony--symfony-rs", rev = "c7afcf1913aa6d4e2c613ce6b5ccc245dfc64656" }
 symfony-console = { package = "php2rust-symfony-console", git = "https://github.com/php2rust/symfony--symfony-rs", rev = "c7afcf1913aa6d4e2c613ce6b5ccc245dfc64656" }
