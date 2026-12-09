@@ -21,9 +21,12 @@ symfony-config = { workspace = true }
 symfony-console = { workspace = true }
 symfony-dependency-injection = { workspace = true }
 symfony-finder = { workspace = true }
+symfony-http-kernel = { workspace = true }
 sha1 = { workspace = true }
 
 [dev-dependencies]
+# monolog records, for FormatterConfiguratorTest.
+monolog-php-value = { workspace = true }
 # The unit tests read the recorded vectors.
 serde_json = { workspace = true }
 php-value = { workspace = true, features = ["vectors"] }

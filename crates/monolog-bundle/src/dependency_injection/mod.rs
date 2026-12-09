@@ -5,7 +5,9 @@
 
 pub mod compiler;
 pub mod configuration;
+pub mod formatter_configurator;
 pub mod monolog_extension;
 
 pub use configuration::Configuration;
+pub use formatter_configurator::FormatterConfigurator;
 pub use monolog_extension::MonologExtension;

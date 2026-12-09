@@ -48,15 +48,12 @@ use symfony_dependency_injection::{
 };
 
 use super::configuration::{self, Configuration};
+use super::formatter_configurator;
 use crate::config::{CONFIG_DIR, php_files};
 use crate::php::{empty, get, is, isset};
 
 /// `MonologExtension::class`.
 pub const CLASS: &str = "Symfony\\Bundle\\MonologBundle\\DependencyInjection\\MonologExtension";
-
-/// `FormatterConfigurator::class`.
-pub const FORMATTER_CONFIGURATOR: &str =
-    "Symfony\\Bundle\\MonologBundle\\DependencyInjection\\FormatterConfigurator";
 
 const AS_MONOLOG_PROCESSOR: &str = "Monolog\\Attribute\\AsMonologProcessor";
 const WITH_MONOLOG_CHANNEL: &str = "Monolog\\Attribute\\WithMonologChannel";
@@ -325,7 +322,7 @@ fn build_handler(
 
     if value(handler, "include_stacktraces").is_truthy() || isset(handler, "base_path") {
         let configurator = Definition::new(
-            Some(FORMATTER_CONFIGURATOR),
+            Some(formatter_configurator::CLASS),
             PhpArray::list([
                 value(handler, "include_stacktraces"),
                 value(handler, "base_path"),
