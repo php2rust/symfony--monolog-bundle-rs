@@ -5,6 +5,27 @@ edition = "2024"
 license = "MIT"
 publish = false
 description = "Port of symfony/monolog-bundle"
+# The integration tests build as one binary (tests/main.rs).
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+monolog = { workspace = true }
+php-value = { workspace = true }
+symfony-config = { workspace = true }
+symfony-console = { workspace = true }
+
+[dev-dependencies]
+# The unit tests read the recorded vectors.
+serde_json = { workspace = true }
+php-value = { workspace = true, features = ["vectors"] }
+rstest = { workspace = true }
+# YamlReferenceDumper, for the recorded reference dump.
+symfony-config = { workspace = true, features = ["yaml"] }
+symfony-deprecation-contracts = { workspace = true }
 
 [lints]
 workspace = true

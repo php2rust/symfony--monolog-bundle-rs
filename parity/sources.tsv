@@ -1,1 +1,3 @@
 # rust file	package	upstream path	reference
+crates/monolog-bundle/src/dependency_injection/configuration.rs	symfony/monolog-bundle	src/DependencyInjection/Configuration.php	a22de65db405738364af77310761fdd0dce7a40e
+crates/monolog-bundle/tests/configuration_test.rs	symfony/monolog-bundle	tests/DependencyInjection/ConfigurationTest.php	a22de65db405738364af77310761fdd0dce7a40e
