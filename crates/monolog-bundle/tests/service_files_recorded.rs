@@ -1,0 +1,67 @@
+//! Replays `data/services.json` (`oracle/recorders/services.php`,
+//! `scripts/record.sh services`): `config/monolog.php` loaded by a
+//! `PhpFileLoader` into an empty container, and the definitions, aliases
+//! and parameters it leaves, compared with PHP's field by field.
+//!
+//! Upstream: none
+
+use std::sync::{Arc, LazyLock};
+
+use php_value::Value;
+use serde_json::{Value as Json, json};
+use symfony_config::FileLocator;
+use symfony_config::loader::LoaderInterface;
+use symfony_dependency_injection::container_builder::ContainerBuilder;
+use symfony_dependency_injection::loader::{PhpFileLoader, shared};
+use symfony_monolog_bundle::config::{CONFIG_DIR, php_files};
+
+use crate::dump::{difference, dump_container};
+
+static DATA: LazyLock<Json> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("data/services.json")).expect("services.json")
+});
+
+/// `$loader->load($file)` on an empty container, dumped as the recorder
+/// does.
+#[expect(
+    clippy::disallowed_types,
+    reason = "PhpFileLoader::new() takes the shared file locator as an Arc"
+)]
+fn load(file: &str) -> Json {
+    let container = ContainerBuilder::new();
+    let container = shared(container);
+    let dir = format!("vendor://{CONFIG_DIR}");
+    let loader = PhpFileLoader::new(
+        container.clone(),
+        Arc::new(FileLocator::new([dir.as_bytes()])),
+        None,
+        false,
+    );
+    for (path, php) in php_files() {
+        loader.register(&path, php);
+    }
+    if let Err(e) = loader.load(&Value::from(file), None) {
+        return json!({"file": file, "error": [e.class().name(), String::from_utf8_lossy(e.get_message())]});
+    }
+    let c = container.lock().expect("container");
+    let mut dump = dump_container(&c);
+    drop(c);
+    if let Json::Object(fields) = &mut dump {
+        fields.insert("file".to_owned(), json!(file));
+    }
+    dump
+}
+
+#[test]
+fn service_file_loads_as_in_php() {
+    let files = DATA.as_array().expect("files");
+    assert_eq!(1, files.len());
+    let mut failures = Vec::new();
+    for expected in files {
+        let file = expected["file"].as_str().expect("file");
+        if let Some(d) = difference(file, expected, &load(file)) {
+            failures.push(d);
+        }
+    }
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}

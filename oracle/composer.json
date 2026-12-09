@@ -1,0 +1,19 @@
+{
+    "description": "The recorders' Composer install: symfony/monolog-bundle and its dependencies at the versions the Rust ports pin (symfony--symfony-rs parity/packages.tsv, Seldaek--monolog-rs).",
+    "require": {
+        "symfony/monolog-bundle": "4.1.0",
+        "monolog/monolog": "3.12.1",
+        "symfony/config": "8.1.10",
+        "symfony/console": "8.1.9",
+        "symfony/dependency-injection": "8.1.10",
+        "symfony/http-kernel": "8.1.11",
+        "symfony/monolog-bridge": "8.1.6",
+        "symfony/yaml": "8.1.13"
+    },
+    "config": {
+        "allow-plugins": false,
+        "audit": {
+            "block-insecure": false
+        }
+    }
+}
