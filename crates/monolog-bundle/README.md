@@ -15,7 +15,13 @@ the code goes on as PHP does after them.
 The recorded vectors come from PHP 8.4.27 on a Composer install of
 `oracle/composer.json` (`scripts/record.sh configuration`,
 `tests/data/configuration.json`; `scripts/record.sh services`,
-`tests/data/services.json`).
+`tests/data/services.json`; `scripts/record.sh extension`,
+`tests/data/extension.json`). The extension tests run on the class
+metadata that recorder takes from PHP's reflection: an install without the
+optional packages (gelf, mongodb, elastica, predis, the Redis extension,
+symfony/http-client-contracts), so those branches throw upstream's
+messages there; `testMongoDB` adds `MongoDB\Client` to the registry.
+`register_classes()` gives a registry the bundle's `Configuration`.
 
 The service file `config/monolog.php` is embedded under
 `vendor://symfony/monolog-bundle/config` with its Rust port, which the
@@ -24,7 +30,8 @@ The service file `config/monolog.php` is embedded under
 | Contract | Source | Evidence |
 |---|---|---|
 | `config/monolog.php` loaded into an empty container leaves upstream's definitions (class, parent, flags, factory, arguments with the named `index_0`, method calls, tags), aliases and parameters, in upstream's order | `config/monolog.php` | 1 recorded container |
-| `LoggerChannelPass`: a channel logger (a child of `monolog.logger_prototype`, tagged `monolog.channel_logger`) and a `LoggerInterface $<channel>Logger` alias per tagged channel and additional channel; `logger` references in arguments and method calls replaced, the logger bound (to one argument with `argument`), the binding marked used; handlers pushed on their channels (inclusive, exclusive, all), with upstream's message for an unknown channel | `src/DependencyInjection/Compiler/LoggerChannelPass.php` | LoggerChannelPassTest (11 of 12; `testEnabledHandler` waits for `MonologExtension`) |
+| `LoggerChannelPass`: a channel logger (a child of `monolog.logger_prototype`, tagged `monolog.channel_logger`) and a `LoggerInterface $<channel>Logger` alias per tagged channel and additional channel; `logger` references in arguments and method calls replaced, the logger bound (to one argument with `argument`), the binding marked used; handlers pushed on their channels (inclusive, exclusive, all), with upstream's message for an unknown channel | `src/DependencyInjection/Compiler/LoggerChannelPass.php` | LoggerChannelPassTest (12 of 12) |
 | `AddProcessorsPass`: `pushProcessor` calls by priority (reversed), on the handler (when its class, through parents, has `pushProcessor()`), the channel's logger, every channel logger or the prototype; empty tags dropped when others exist; `[service, method]` processors; upstream's messages | `src/DependencyInjection/Compiler/AddProcessorsPass.php` | AddProcessorsPassTest (3 of 3) |
-| `AddHandlersToManagerPass`: the lifecycle manager's argument, an iterator of the `monolog.handler` services as references that ignore uninitialized services | `src/DependencyInjection/Compiler/AddHandlersToManagerPass.php` | MonologExtensionTest (with `MonologExtension`) |
+| `AddHandlersToManagerPass`: the lifecycle manager's argument, an iterator of the `monolog.handler` services as references that ignore uninitialized services | `src/DependencyInjection/Compiler/AddHandlersToManagerPass.php` | MonologExtensionTest::testHandlerLifecycleManagerReceivesWeakReferencesToAllHandlers |
 | The `monolog` tree: `use_microseconds`, `timezone`, `channels` and every handler option with upstream's defaults, normalizations (type, `file_permission`, `excluded_http_codes`, `process_psr_3_messages`, Loggly `tags`, `to_email`, the `publisher`/`mongodb`/`elasticsearch`/`redis`/`predis`/`email_prototype` service shorthands, `verbosity_levels`, inclusive/exclusive `channels`), XML plural names, validation rules and messages, the deprecated `predis` option; `YamlReferenceDumper`'s and `XmlReferenceDumper`'s reference of it; `version_compare()` for the `interactive_only` check | `src/DependencyInjection/Configuration.php` | ConfigurationTest (19 of 19); 119 recorded cases, both reference dumps, 672 recorded `version_compare()` results |
+| `MonologExtension`: loads `config/monolog.php`, sets `monolog.use_microseconds`, the prototype's timezone, `monolog.handlers_to_channels` (by priority, then last declared first, nested handlers left out) and `monolog.additional_channels`; one definition per enabled handler for each of the 42 types (class, arguments, method calls, inline client/transport/formatter definitions, `sha1()`-named notifier, formatter and dedup store, `ContainerBuilder::hash()`-named PSR-3 processors, `FormatterConfigurator` configurator, `kernel.reset` on resettable top-level handlers, `monolog.handler` on all), service aliases, disabled group members skipped; autoconfiguration of processors, resettables and `TokenProcessor`, and the `AsMonologProcessor` and `WithMonologChannel` attributes; upstream's messages | `src/DependencyInjection/MonologExtension.php` | MonologExtensionTest (36 of 36), YamlMonologExtensionTest (16 of 16; the XML variant is skipped upstream on Symfony 8.1); 103 recorded containers or exceptions |

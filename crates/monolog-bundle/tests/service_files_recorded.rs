@@ -15,7 +15,7 @@ use symfony_dependency_injection::container_builder::ContainerBuilder;
 use symfony_dependency_injection::loader::{PhpFileLoader, shared};
 use symfony_monolog_bundle::config::{CONFIG_DIR, php_files};
 
-use crate::dump::{deprecation, difference, dump_definition, key, value};
+use crate::dump::{difference, dump_container};
 
 static DATA: LazyLock<Json> = LazyLock::new(|| {
     serde_json::from_str(include_str!("data/services.json")).expect("services.json")
@@ -44,53 +44,12 @@ fn load(file: &str) -> Json {
         return json!({"file": file, "error": [e.class().name(), String::from_utf8_lossy(e.get_message())]});
     }
     let c = container.lock().expect("container");
-    let definitions: Vec<Json> = c
-        .get_definitions()
-        .iter()
-        .filter(|(id, _)| *id != "service_container")
-        .map(|(id, d)| {
-            let mut entry = json!({"id": id});
-            if let (Json::Object(entry), Json::Object(fields)) =
-                (&mut entry, dump_definition(d, Some(id)))
-            {
-                entry.extend(fields);
-            }
-            entry
-        })
-        .collect();
-    let aliases: Vec<Json> = c
-        .get_aliases()
-        .iter()
-        .filter(|(id, _)| {
-            *id != "Psr\\Container\\ContainerInterface"
-                && *id != "Symfony\\Component\\DependencyInjection\\ContainerInterface"
-        })
-        .map(|(id, a)| {
-            json!([
-                id,
-                a.id(),
-                a.is_public(),
-                if a.is_deprecated() {
-                    deprecation(a.deprecation(id))
-                } else {
-                    Json::Null
-                }
-            ])
-        })
-        .collect();
-    let parameters: Vec<Json> = c
-        .get_parameter_bag()
-        .all()
-        .iter()
-        .map(|(k, v)| json!([key(k), value(v)]))
-        .collect();
+    let mut dump = dump_container(&c);
     drop(c);
-    json!({
-        "file": file,
-        "definitions": definitions,
-        "aliases": aliases,
-        "parameters": parameters,
-    })
+    if let Json::Object(fields) = &mut dump {
+        fields.insert("file".to_owned(), json!(file));
+    }
+    dump
 }
 
 #[test]

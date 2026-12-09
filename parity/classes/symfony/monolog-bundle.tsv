@@ -5,6 +5,6 @@ src/DependencyInjection/Compiler/AddProcessorsPass.php	AddProcessorsPass	65	port
 src/DependencyInjection/Compiler/LoggerChannelPass.php	LoggerChannelPass	104	ported	crates/monolog-bundle/src/dependency_injection/compiler/logger_channel_pass.rs
 src/DependencyInjection/Configuration.php	Configuration	685	ported	crates/monolog-bundle/src/dependency_injection/configuration.rs
 src/DependencyInjection/FormatterConfigurator.php	FormatterConfigurator	22	pending	
-src/DependencyInjection/MonologExtension.php	MonologExtension	756	pending	
+src/DependencyInjection/MonologExtension.php	MonologExtension	756	ported	crates/monolog-bundle/src/dependency_injection/monolog_extension.rs
 src/HandlerLifecycleManager.php	HandlerLifecycleManager	16	pending	
 src/MonologBundle.php	MonologBundle	23	pending	

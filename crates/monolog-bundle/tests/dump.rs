@@ -13,7 +13,7 @@ use symfony_dependency_injection::argument::{
     ServiceLocatorArgument,
 };
 use symfony_dependency_injection::reference::{Parameter, Reference};
-use symfony_dependency_injection::{Definition, Deprecation};
+use symfony_dependency_injection::{ContainerBuilder, Definition, Deprecation};
 
 pub fn key(k: &Key) -> Json {
     match k {
@@ -161,6 +161,72 @@ pub fn difference(path: &str, php: &Json, rust: &Json) -> Option<String> {
             (a.len() != b.len())
                 .then(|| format!("{path}: {} items in php, {} in rust", a.len(), b.len()))
         }
-        _ => (php != rust).then(|| format!("{path}:\n  php:  {php}\n  rust: {rust}")),
+        _ => (php != rust).then(|| {
+            format!(
+                "{path}:\n  php:  {}\n  rust: {}",
+                shortened(php),
+                shortened(rust)
+            )
+        }),
+    }
+}
+
+/// The definitions (but `service_container`), aliases (but the
+/// container interfaces) and parameters of a container, as the
+/// recorders dump them.
+pub fn dump_container(c: &ContainerBuilder) -> Json {
+    let definitions: Vec<Json> = c
+        .get_definitions()
+        .iter()
+        .filter(|(id, _)| *id != "service_container")
+        .map(|(id, d)| {
+            let mut entry = json!({"id": id});
+            if let (Json::Object(entry), Json::Object(fields)) =
+                (&mut entry, dump_definition(d, Some(id)))
+            {
+                entry.extend(fields);
+            }
+            entry
+        })
+        .collect();
+    let aliases: Vec<Json> = c
+        .get_aliases()
+        .iter()
+        .filter(|(id, _)| {
+            *id != "Psr\\Container\\ContainerInterface"
+                && *id != "Symfony\\Component\\DependencyInjection\\ContainerInterface"
+        })
+        .map(|(id, a)| {
+            json!([
+                id,
+                a.id(),
+                a.is_public(),
+                if a.is_deprecated() {
+                    deprecation(a.deprecation(id))
+                } else {
+                    Json::Null
+                }
+            ])
+        })
+        .collect();
+    let parameters: Vec<Json> = c
+        .get_parameter_bag()
+        .all()
+        .iter()
+        .map(|(k, v)| json!([key(k), value(v)]))
+        .collect();
+    json!({
+        "definitions": definitions,
+        "aliases": aliases,
+        "parameters": parameters,
+    })
+}
+
+/// A value's JSON, cut after 400 characters.
+fn shortened(value: &Json) -> String {
+    let text = value.to_string();
+    match text.char_indices().nth(400) {
+        Some((i, _)) => format!("{}...", &text[..i]),
+        None => text,
     }
 }

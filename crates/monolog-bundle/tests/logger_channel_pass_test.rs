@@ -2,20 +2,23 @@
 //!
 //! The test classes (`DummyService` and the others) are declared to the
 //! container's class registry with their constructors (`common.rs`).
-//! `testEnabledHandler` needs `MonologExtension`: it is in
-//! `monolog_extension_test.rs`.
+//! `testEnabledHandler` loads `MonologExtension` on the recorded class
+//! registry (`extension_recorded`).
 //!
 //! Upstream: symfony/monolog-bundle tests/DependencyInjection/Compiler/LoggerChannelPassTest.php
 
 use php_value::{Key, PhpArray, Value, php_array};
 use rstest::{fixture, rstest};
 use symfony_dependency_injection::compiler::{Pass, PassType};
+use symfony_dependency_injection::extension::ExtensionInterface;
 use symfony_dependency_injection::{ContainerBuilder, Definition, Reference};
+use symfony_monolog_bundle::dependency_injection::MonologExtension;
 use symfony_monolog_bundle::dependency_injection::compiler::LoggerChannelPass;
 
 use crate::common::{
     LOGGER_INTERFACE, classes, definition, load_monolog, monolog_container, reference_id,
 };
+use crate::extension_recorded::{CLASSES, installed};
 
 const NAMESPACE: &str = "Symfony\\Bundle\\MonologBundle\\Tests\\DependencyInjection\\Compiler";
 
@@ -465,4 +468,29 @@ fn testChannelsConfigurationOptionSupportsAppChannel(functional_container: Conta
     // the test ensures that the validation does not fail (i.e. it does not
     // throw any exceptions)
     assert!(container.compile(false).is_ok());
+}
+
+#[rstest]
+#[case::enabled(true)]
+#[case::disabled(false)]
+fn testEnabledHandler(#[case] enabled: bool) {
+    installed();
+    let mut container = ContainerBuilder::new();
+    container.set_class_registry(CLASSES.clone());
+    let loader = MonologExtension::new();
+
+    let config = php_array![
+        "handlers" => php_array![
+            "main" => php_array![
+                "enabled" => enabled,
+                "type" => "stream",
+                "path" => "%kernel.logs_dir%/%kernel.environment%.log",
+                "level" => "debug",
+            ],
+        ],
+    ];
+
+    loader.load(&[config], &mut container).unwrap();
+
+    assert_eq!(enabled, container.has_definition("monolog.handler.main"));
 }

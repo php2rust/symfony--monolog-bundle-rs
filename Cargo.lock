@@ -24,7 +24,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "df3ca8d1551af9c10613a1d38022524dc2ea76206f87b36e9d273bbe8e3e8d05"
 dependencies = [
  "cfg-if",
- "getrandom 0.3.4",
  "getrandom 0.4.4",
  "once_cell",
  "serde",
@@ -1335,6 +1334,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "sha1"
+version = "0.11.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aacc4cc499359472b4abe1bf11d0b12e688af9a805fa5e3016f9a386dc2d0214"
+dependencies = [
+ "cfg-if",
+ "cpufeatures",
+ "digest",
+]
+
+[[package]]
 name = "sha2"
 version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1440,6 +1450,7 @@ dependencies = [
  "php2rust-symfony-deprecation-contracts",
  "php2rust-value 0.1.0 (git+https://github.com/php2rust/compatibility-tools?rev=fa1e3bd181f85e1565be2d8310bae5ca0fda4d01)",
  "psr-container",
+ "serde_json",
  "symfony-config",
  "symfony-dotenv",
  "symfony-finder",
@@ -1477,12 +1488,14 @@ dependencies = [
 name = "symfony-monolog-bundle"
 version = "0.1.0"
 dependencies = [
+ "base64 0.23.1",
  "monolog",
  "php2rust-symfony-console",
  "php2rust-symfony-deprecation-contracts",
  "php2rust-value 0.1.0 (git+https://github.com/php2rust/compatibility-tools?rev=fa1e3bd181f85e1565be2d8310bae5ca0fda4d01)",
  "rstest",
  "serde_json",
+ "sha1",
  "symfony-config",
  "symfony-dependency-injection",
  "symfony-finder",
