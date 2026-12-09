@@ -1,8 +1,8 @@
 # symfony/monolog-bundle at a22de65db405738364af77310761fdd0dce7a40e: upstream file	classes	code lines	status	rust files
 config/monolog.php	-	50	ported	crates/monolog-bundle/src/config/monolog.rs
-src/DependencyInjection/Compiler/AddHandlersToManagerPass.php	AddHandlersToManagerPass	22	pending	
-src/DependencyInjection/Compiler/AddProcessorsPass.php	AddProcessorsPass	65	pending	
-src/DependencyInjection/Compiler/LoggerChannelPass.php	LoggerChannelPass	104	pending	
+src/DependencyInjection/Compiler/AddHandlersToManagerPass.php	AddHandlersToManagerPass	22	ported	crates/monolog-bundle/src/dependency_injection/compiler/add_handlers_to_manager_pass.rs
+src/DependencyInjection/Compiler/AddProcessorsPass.php	AddProcessorsPass	65	ported	crates/monolog-bundle/src/dependency_injection/compiler/add_processors_pass.rs
+src/DependencyInjection/Compiler/LoggerChannelPass.php	LoggerChannelPass	104	ported	crates/monolog-bundle/src/dependency_injection/compiler/logger_channel_pass.rs
 src/DependencyInjection/Configuration.php	Configuration	685	ported	crates/monolog-bundle/src/dependency_injection/configuration.rs
 src/DependencyInjection/FormatterConfigurator.php	FormatterConfigurator	22	pending	
 src/DependencyInjection/MonologExtension.php	MonologExtension	756	pending	

@@ -12,7 +12,10 @@
               fixtures that only set state are `_` parameters"
 )]
 
+mod add_processors_pass_test;
+mod common;
 mod configuration_recorded;
 mod configuration_test;
 mod dump;
+mod logger_channel_pass_test;
 mod service_files_recorded;

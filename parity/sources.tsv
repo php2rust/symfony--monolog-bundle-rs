@@ -1,4 +1,9 @@
 # rust file	package	upstream path	reference
 crates/monolog-bundle/src/config/monolog.rs	symfony/monolog-bundle	config/monolog.php	a22de65db405738364af77310761fdd0dce7a40e
+crates/monolog-bundle/src/dependency_injection/compiler/add_handlers_to_manager_pass.rs	symfony/monolog-bundle	src/DependencyInjection/Compiler/AddHandlersToManagerPass.php	a22de65db405738364af77310761fdd0dce7a40e
+crates/monolog-bundle/src/dependency_injection/compiler/add_processors_pass.rs	symfony/monolog-bundle	src/DependencyInjection/Compiler/AddProcessorsPass.php	a22de65db405738364af77310761fdd0dce7a40e
+crates/monolog-bundle/src/dependency_injection/compiler/logger_channel_pass.rs	symfony/monolog-bundle	src/DependencyInjection/Compiler/LoggerChannelPass.php	a22de65db405738364af77310761fdd0dce7a40e
 crates/monolog-bundle/src/dependency_injection/configuration.rs	symfony/monolog-bundle	src/DependencyInjection/Configuration.php	a22de65db405738364af77310761fdd0dce7a40e
+crates/monolog-bundle/tests/add_processors_pass_test.rs	symfony/monolog-bundle	tests/DependencyInjection/Compiler/AddProcessorsPassTest.php	a22de65db405738364af77310761fdd0dce7a40e
 crates/monolog-bundle/tests/configuration_test.rs	symfony/monolog-bundle	tests/DependencyInjection/ConfigurationTest.php	a22de65db405738364af77310761fdd0dce7a40e
+crates/monolog-bundle/tests/logger_channel_pass_test.rs	symfony/monolog-bundle	tests/DependencyInjection/Compiler/LoggerChannelPassTest.php	a22de65db405738364af77310761fdd0dce7a40e
