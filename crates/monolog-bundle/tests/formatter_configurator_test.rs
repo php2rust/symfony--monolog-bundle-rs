@@ -10,10 +10,8 @@ use std::sync::Mutex;
 use monolog::formatter::{BatchMode, FormatterInterface, JsonFormatter, LineFormatter};
 use monolog::throwable::{Frame, ThrowableObject};
 use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
-use monolog_php_value::value::Thrown as MonologThrown;
-use monolog_php_value::{Key as MonologKey, PhpArray as MonologArray};
 use php_value::value::{PhpObject, Thrown};
-use php_value::{PhpArray, Value};
+use php_value::{Key, PhpArray, Value};
 use symfony_monolog_bundle::dependency_injection::FormatterConfigurator;
 
 const LINE_FORMATTER: &str = "Monolog\\Formatter\\LineFormatter";
@@ -161,7 +159,7 @@ fn format_with_exception(handler: &Value) -> String {
     };
 
     // Verify includeStacktraces was called by formatting a record with an exception
-    let exception = ThrowableObject::new(MonologThrown::new("Exception", "Test exception", 0))
+    let exception = ThrowableObject::new(Thrown::new("Exception", "Test exception", 0))
         .at(file!(), i64::from(line!()))
         .with_trace(vec![Frame {
             file: Some("/var/www/project/vendor/phpunit/phpunit/src/Framework/TestCase.php".into()),
@@ -170,8 +168,8 @@ fn format_with_exception(handler: &Value) -> String {
             class: Some("PHPUnit\\Framework\\TestCase".into()),
             call_type: Some("->".into()),
         }]);
-    let mut context = MonologArray::new();
-    context.insert(MonologKey::from("exception"), exception.object());
+    let mut context = PhpArray::new();
+    context.insert(Key::from("exception"), exception.object());
     let record = LogRecord::new(
         JsonSerializableDateTimeImmutable::new(true, None),
         "test",
