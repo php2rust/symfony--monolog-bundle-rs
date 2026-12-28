@@ -1,5 +1,5 @@
 //! The PHP functions and operators the bundle's closures use, on
-//! `php_value` arrays: `isset()`, `empty()`, `===` against a string,
+//! `PhpArray` values: `isset()`, `empty()`, `===` against a string,
 //! `version_compare()`, `strtolower()`/`strtoupper()` and the
 //! `preg_grep()` of the Loggly tag check.
 //!
@@ -12,7 +12,7 @@
 
 use std::cmp::Ordering;
 
-use php_value::{Key, PhpString, Value};
+use php2rs_compatibility_tools::value::{Key, PhpString, Value};
 
 /// `$v[$key]`, when `$v` is an array that has the key.
 pub fn get<'a>(v: &'a Value, key: &str) -> Option<&'a Value> {

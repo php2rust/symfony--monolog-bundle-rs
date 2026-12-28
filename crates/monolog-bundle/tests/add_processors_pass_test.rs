@@ -5,14 +5,14 @@
 //!
 //! Upstream: symfony/monolog-bundle tests/DependencyInjection/Compiler/AddProcessorsPassTest.php
 
-use php_value::{Key, PhpArray, Value, php_array};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, php_array};
+use php2rs_rustfony_monolog_bundle::dependency_injection::compiler::{
+    AddProcessorsPass, LoggerChannelPass,
+};
 use rstest::{fixture, rstest};
 use serde_json::Value as Json;
 use symfony_dependency_injection::compiler::{Pass, PassType, ResolveChildDefinitionsPass};
 use symfony_dependency_injection::{ContainerBuilder, Definition, InvalidBehavior, Reference};
-use symfony_monolog_bundle::dependency_injection::compiler::{
-    AddProcessorsPass, LoggerChannelPass,
-};
 
 use crate::common::{definition, monolog_container};
 use crate::dump::value;

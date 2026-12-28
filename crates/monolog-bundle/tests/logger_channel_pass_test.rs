@@ -7,13 +7,13 @@
 //!
 //! Upstream: symfony/monolog-bundle tests/DependencyInjection/Compiler/LoggerChannelPassTest.php
 
-use php_value::{Key, PhpArray, Value, php_array};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, php_array};
+use php2rs_rustfony_monolog_bundle::dependency_injection::MonologExtension;
+use php2rs_rustfony_monolog_bundle::dependency_injection::compiler::LoggerChannelPass;
 use rstest::{fixture, rstest};
 use symfony_dependency_injection::compiler::{Pass, PassType};
 use symfony_dependency_injection::extension::ExtensionInterface;
 use symfony_dependency_injection::{ContainerBuilder, Definition, Reference};
-use symfony_monolog_bundle::dependency_injection::MonologExtension;
-use symfony_monolog_bundle::dependency_injection::compiler::LoggerChannelPass;
 
 use crate::common::{
     LOGGER_INTERFACE, classes, definition, load_monolog, monolog_container, reference_id,

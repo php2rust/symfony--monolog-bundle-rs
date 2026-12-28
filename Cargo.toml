@@ -1,29 +1,30 @@
 [workspace]
 members = [
     "crates/monolog-bundle",
+    # The old name, for repositories that still use it.
+    "old-names/*",
 ]
 resolver = "3"
 
 # PHP behaviour crates from php2rust/compatibility-tools. The php2rust
 # repositories name each other by `branch = "main"`, so a build has one copy
-# of each crate; Cargo.lock records the commits. The alias keeps
-# `php_value::` in code. To work on both repositories, override the git
+# of each crate; Cargo.lock records the commits. To work on both repositories, override the git
 # source with a local path in an uncommitted .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 
 # symfony/config, symfony/dependency-injection, symfony/http-kernel and
 # symfony/console (OutputInterface's verbosity constants) from
 # php2rust/symfony--symfony-rs.
-symfony-config = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
-symfony-dependency-injection = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
-symfony-finder = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
-symfony-http-kernel = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
-symfony-deprecation-contracts = { package = "php2rust-symfony-deprecation-contracts", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
-symfony-console = { package = "php2rust-symfony-console", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-config = { package = "php2rs-rustfony-config", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-dependency-injection = { package = "php2rs-rustfony-dependency-injection", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-finder = { package = "php2rs-rustfony-finder", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-http-kernel = { package = "php2rs-rustfony-http-kernel", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-deprecation-contracts = { package = "php2rs-rustfony-deprecation-contracts", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-console = { package = "php2rs-rustfony-console", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 
 # monolog/monolog (php2rust/Seldaek--monolog-rs).
-monolog = { git = "https://github.com/php2rust/Seldaek--monolog-rs", branch = "main" }
+monolog = { package = "php2rs-seldaek-monolog", version = "0.1.0", git = "https://github.com/php2rust/Seldaek--monolog-rs", branch = "main" }
 
 base64 = "0.23.1"
 serde_json = "1.0.154"

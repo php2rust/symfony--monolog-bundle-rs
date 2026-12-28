@@ -1,6 +1,6 @@
 # Symfony MonologBundle
 
-Private workspace crate: a port of `symfony/monolog-bundle` v4.1.0 (`a22de65d`), as installed by
+The crate `php2rs-rustfony-monolog-bundle`: a port of `symfony/monolog-bundle` v4.1.0 (`a22de65d`), as installed by
 symfony/demo. MIT; Symfony source and tests copyright Fabien Potencier.
 Unofficial, not affiliated with or endorsed by Symfony or PHP.
 

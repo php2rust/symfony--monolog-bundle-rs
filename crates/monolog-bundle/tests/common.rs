@@ -11,7 +11,8 @@
 
 use std::sync::Arc;
 
-use php_value::Value;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_rustfony_monolog_bundle::config::{CONFIG_DIR, php_files};
 use symfony_config::FileLocator;
 use symfony_config::loader::LoaderInterface;
 use symfony_dependency_injection::class_metadata::{
@@ -19,7 +20,6 @@ use symfony_dependency_injection::class_metadata::{
 };
 use symfony_dependency_injection::loader::{PhpFileLoader, shared};
 use symfony_dependency_injection::{ContainerBuilder, Definition, Reference};
-use symfony_monolog_bundle::config::{CONFIG_DIR, php_files};
 
 pub const LOGGER_INTERFACE: &str = "Psr\\Log\\LoggerInterface";
 

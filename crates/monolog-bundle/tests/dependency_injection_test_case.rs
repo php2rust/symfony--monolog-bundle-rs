@@ -5,7 +5,7 @@
 //!
 //! Upstream: symfony/monolog-bundle tests/DependencyInjection/DependencyInjectionTestCase.php
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 use serde_json::Value as Json;
 use symfony_dependency_injection::Definition;
 

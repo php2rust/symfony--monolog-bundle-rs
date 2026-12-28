@@ -19,7 +19,7 @@ they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
 
-An unofficial Rust port of [symfony/monolog-bundle](https://github.com/symfony/monolog-bundle), not started yet. The upstream revisions are recorded in `parity/packages.tsv`; the current scope is in the [crate README](crates/monolog-bundle/README.md).
+An unofficial Rust port of [symfony/monolog-bundle](https://github.com/symfony/monolog-bundle). The upstream revisions are recorded in `parity/packages.tsv`; the current scope is in the [crate README](crates/monolog-bundle/README.md).
 
 [docs/differences.md](docs/differences.md) lists the differences from PHP,
 each with its issue.

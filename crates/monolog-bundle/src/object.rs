@@ -5,8 +5,8 @@
 //!
 //! Upstream: none
 
-use php_value::Value;
-use php_value::value::Thrown;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::value::Thrown;
 use symfony_dependency_injection::argument::RewindableGenerator;
 use symfony_dependency_injection::service_object;
 
