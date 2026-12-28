@@ -11,9 +11,9 @@
 
 use monolog::Logger;
 use monolog::handler::SyslogUdpHandler;
-use php_value::numeric::{Number, int_cast, is_numeric, octdec};
-use php_value::string::trim;
-use php_value::{Key, PhpArray, PhpString, Value, php_array};
+use php2rs_compatibility_tools::value::numeric::{Number, int_cast, is_numeric, octdec};
+use php2rs_compatibility_tools::value::string::trim;
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Value, php_array};
 use symfony_config::definition::builder::{ArrayNodeDefinition, NodeBuilder, TreeBuilder};
 use symfony_config::php::{error_type_name, implode, to_bytes};
 use symfony_config::{Class, ConfigurationInterface, Error, composer};

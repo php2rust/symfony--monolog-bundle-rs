@@ -23,8 +23,11 @@
 use std::path::Path;
 use std::sync::{Arc, LazyLock};
 
-use php_value::Value;
-use php_value::vectors::decode;
+use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::vectors::decode;
+use php2rs_rustfony_monolog_bundle::dependency_injection::MonologExtension;
+use php2rs_rustfony_monolog_bundle::dependency_injection::compiler::LoggerChannelPass;
+use php2rs_rustfony_monolog_bundle::register_classes;
 use serde_json::{Value as Json, json};
 use symfony_config::FileLocator;
 use symfony_config::composer::set_installed_versions;
@@ -35,9 +38,6 @@ use symfony_dependency_injection::extension::ExtensionInterface;
 use symfony_dependency_injection::loader::{YamlFileLoader, from_config_error, shared};
 use symfony_dependency_injection::recorded_classes::registry;
 use symfony_dependency_injection::{ContainerBuilder, Definition, Result};
-use symfony_monolog_bundle::dependency_injection::MonologExtension;
-use symfony_monolog_bundle::dependency_injection::compiler::LoggerChannelPass;
-use symfony_monolog_bundle::register_classes;
 
 use crate::dump::{difference, dump_container};
 

@@ -23,7 +23,7 @@ mod monolog_bundle;
 mod object;
 mod php;
 
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 use symfony_dependency_injection::class_metadata::{ClassMetadata, ClassRegistry};
 
 use crate::dependency_injection::{FormatterConfigurator, configuration, formatter_configurator};

@@ -13,7 +13,11 @@
 use std::sync::Arc;
 
 use monolog::handler::SyslogUdpHandler;
-use php_value::{PhpArray, Value, php_array};
+use php2rs_compatibility_tools::value::{PhpArray, Value, php_array};
+use php2rs_rustfony_monolog_bundle::dependency_injection::MonologExtension;
+use php2rs_rustfony_monolog_bundle::dependency_injection::compiler::{
+    AddHandlersToManagerPass, LoggerChannelPass,
+};
 use rstest::{fixture, rstest};
 use symfony_dependency_injection::argument::IteratorArgument;
 use symfony_dependency_injection::class_metadata::ClassMetadata;
@@ -21,10 +25,6 @@ use symfony_dependency_injection::compiler::{Pass, PassType};
 use symfony_dependency_injection::extension::ExtensionInterface;
 use symfony_dependency_injection::{
     ContainerBuilder, Definition, Error, InvalidBehavior, Reference,
-};
-use symfony_monolog_bundle::dependency_injection::MonologExtension;
-use symfony_monolog_bundle::dependency_injection::compiler::{
-    AddHandlersToManagerPass, LoggerChannelPass,
 };
 
 use crate::dependency_injection_test_case::{

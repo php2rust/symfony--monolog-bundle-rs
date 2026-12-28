@@ -10,9 +10,9 @@ use std::sync::Mutex;
 use monolog::formatter::{BatchMode, FormatterInterface, JsonFormatter, LineFormatter};
 use monolog::throwable::{Frame, ThrowableObject};
 use monolog::{JsonSerializableDateTimeImmutable, Level, LogRecord};
-use php_value::value::{PhpObject, Thrown};
-use php_value::{Key, PhpArray, Value};
-use symfony_monolog_bundle::dependency_injection::FormatterConfigurator;
+use php2rs_compatibility_tools::value::value::{PhpObject, Thrown};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
+use php2rs_rustfony_monolog_bundle::dependency_injection::FormatterConfigurator;
 
 const LINE_FORMATTER: &str = "Monolog\\Formatter\\LineFormatter";
 const JSON_FORMATTER: &str = "Monolog\\Formatter\\JsonFormatter";

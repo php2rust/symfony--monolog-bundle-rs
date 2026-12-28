@@ -13,13 +13,13 @@
 
 use std::sync::LazyLock;
 
-use php_value::Value;
-use php_value::vectors::{Outcome, base64, decode, outcome};
+use php2rs_compatibility_tools::value::Value;
+use php2rs_compatibility_tools::value::vectors::{Outcome, base64, decode, outcome};
+use php2rs_rustfony_monolog_bundle::dependency_injection::Configuration;
 use serde_json::Value as Json;
 use symfony_config::Processor;
 use symfony_config::composer::set_installed_versions;
 use symfony_config::definition::dumper::{XmlReferenceDumper, YamlReferenceDumper};
-use symfony_monolog_bundle::dependency_injection::Configuration;
 
 static DATA: LazyLock<Json> = LazyLock::new(|| {
     serde_json::from_str(include_str!("data/configuration.json")).expect("configuration.json")

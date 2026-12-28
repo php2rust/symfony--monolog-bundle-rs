@@ -5,14 +5,14 @@
 //!
 //! Upstream: symfony/monolog-bundle tests/DependencyInjection/ConfigurationTest.php
 
-use php_value::{Key, PhpArray, Value, php_array};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, php_array};
+use php2rs_rustfony_monolog_bundle::dependency_injection::Configuration;
 use rstest::{fixture, rstest};
 use symfony_config::Processor;
 use symfony_config::composer::set_installed_versions;
 use symfony_console::output::output::{
     VERBOSITY_DEBUG, VERBOSITY_NORMAL, VERBOSITY_QUIET, VERBOSITY_VERBOSE, VERBOSITY_VERY_VERBOSE,
 };
-use symfony_monolog_bundle::dependency_injection::Configuration;
 
 /// `Level::*->value`.
 const ALERT: i64 = 550;

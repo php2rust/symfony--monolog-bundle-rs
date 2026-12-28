@@ -5,7 +5,7 @@
 //! What upstream asks PHP: `class_exists()`, `interface_exists()`,
 //! `method_exists()` and `is_subclass_of()` look the class up in the
 //! container's class registry; `sha1()`, `base64_encode()` and
-//! `json_encode()` come from the sha1 and base64 crates and php-value.
+//! `json_encode()` come from the sha1 and base64 crates and the value module.
 //! The service file is the ported one ([`crate::config`]).
 //!
 //! Symfony source copyright (c) Fabien Potencier; distributed under MIT.
@@ -25,8 +25,8 @@ use std::{mem, str};
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
-use php_value::json::encode;
-use php_value::{Key, PhpArray, PhpString, Value};
+use php2rs_compatibility_tools::value::json::encode;
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpString, Value};
 use sha1::{Digest, Sha1};
 use symfony_config::FileLocator;
 use symfony_config::definition::ConfigurationInterface;

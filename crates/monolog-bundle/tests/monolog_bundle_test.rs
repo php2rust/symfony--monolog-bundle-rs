@@ -16,7 +16,9 @@
 
 use std::sync::{Arc, Mutex};
 
-use php_value::{PhpArray, Value, php_array};
+use php2rs_compatibility_tools::value::{PhpArray, Value, php_array};
+use php2rs_rustfony_monolog_bundle::dependency_injection::MonologExtension;
+use php2rs_rustfony_monolog_bundle::{HandlerLifecycleManager, MonologBundle};
 use symfony_dependency_injection::class_metadata::ClassMetadata;
 use symfony_dependency_injection::compiler::Pass;
 use symfony_dependency_injection::container::Container;
@@ -25,8 +27,6 @@ use symfony_dependency_injection::extension::ExtensionInterface;
 use symfony_dependency_injection::kernel::BundleInterface;
 use symfony_dependency_injection::service_object::{self, ServiceObject};
 use symfony_dependency_injection::{ContainerBuilder, Definition, InvalidBehavior};
-use symfony_monolog_bundle::dependency_injection::MonologExtension;
-use symfony_monolog_bundle::{HandlerLifecycleManager, MonologBundle};
 
 use crate::extension_recorded::{CLASSES, installed};
 

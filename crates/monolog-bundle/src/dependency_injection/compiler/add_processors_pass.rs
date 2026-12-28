@@ -6,7 +6,7 @@
 //!
 //! Upstream: symfony/monolog-bundle src/DependencyInjection/Compiler/AddProcessorsPass.php
 
-use php_value::{Key, PhpArray, Value, php_array};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value, php_array};
 use symfony_dependency_injection::argument::IteratorArgument;
 use symfony_dependency_injection::compiler::{
     CompilerPassInterface, find_and_sort_tagged_services,
