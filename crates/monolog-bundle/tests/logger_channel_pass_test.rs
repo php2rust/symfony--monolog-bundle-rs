@@ -490,7 +490,9 @@ fn testEnabledHandler(#[case] enabled: bool) {
         ],
     ];
 
-    loader.load(&[config], &mut container).unwrap();
+    loader
+        .load(&[Value::Array(config)], &mut container)
+        .unwrap();
 
     assert_eq!(enabled, container.has_definition("monolog.handler.main"));
 }

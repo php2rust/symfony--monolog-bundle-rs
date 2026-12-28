@@ -56,14 +56,14 @@ fn new_container() -> ContainerBuilder {
 
 /// `getContainer($config, $thirdPartyDefinitions)`.
 fn get_container(
-    config: &[PhpArray],
+    config: &[Value],
     third_party_definitions: &[(&str, Definition)],
 ) -> ContainerBuilder {
     try_get_container(config, third_party_definitions).unwrap()
 }
 
 fn try_get_container(
-    config: &[PhpArray],
+    config: &[Value],
     third_party_definitions: &[(&str, Definition)],
 ) -> Result<ContainerBuilder, Error> {
     let mut container = new_container();
@@ -81,8 +81,8 @@ fn try_get_container(
 }
 
 /// `[['handlers' => $handlers]]`.
-fn handlers(handlers: PhpArray) -> Vec<PhpArray> {
-    vec![php_array!["handlers" => handlers]]
+fn handlers(handlers: PhpArray) -> Vec<Value> {
+    vec![Value::Array(php_array!["handlers" => handlers])]
 }
 
 fn reference(id: &str) -> Value {
@@ -166,10 +166,10 @@ fn testLoadWithCustomValues(_installed_versions: ()) {
 #[rstest]
 fn testLoadWithTimezone(_installed_versions: ()) {
     let container = get_container(
-        &[php_array![
+        &[Value::Array(php_array![
             "timezone" => "Europe/Paris",
             "handlers" => php_array!["main" => php_array!["type" => "stream"]],
-        ]],
+        ])],
         &[],
     );
 
