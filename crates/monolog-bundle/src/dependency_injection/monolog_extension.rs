@@ -127,7 +127,7 @@ impl MonologExtension {
     }
 
     /// `load()` on the shared container.
-    fn load_shared(&self, configs: &[PhpArray], shared: &SharedContainer) -> Result<()> {
+    fn load_shared(&self, configs: &[Value], shared: &SharedContainer) -> Result<()> {
         let configuration = self
             .base
             .get_configuration(&mut lock(shared), || Box::new(Configuration::new()))?
@@ -1422,7 +1422,7 @@ impl ExtensionInterface for MonologExtension {
     }
 
     /// `load($configs, $container)`.
-    fn load(&self, configs: &[PhpArray], container: &mut ContainerBuilder) -> Result<()> {
+    fn load(&self, configs: &[Value], container: &mut ContainerBuilder) -> Result<()> {
         with_shared(container, |shared| self.load_shared(configs, shared))
     }
 
@@ -1441,7 +1441,7 @@ impl ExtensionInterface for MonologExtension {
 
     fn get_configuration_class(
         &self,
-        _config: &[PhpArray],
+        _config: &[Value],
         _container: &mut ContainerBuilder,
     ) -> Option<String> {
         Some(configuration::CLASS.to_owned())
@@ -1451,7 +1451,7 @@ impl ExtensionInterface for MonologExtension {
     /// [`Configuration`], whose constructor needs no argument.
     fn get_configuration(
         &self,
-        _config: &[PhpArray],
+        _config: &[Value],
         _container: &ContainerBuilder,
     ) -> Option<Box<dyn ConfigurationInterface>> {
         Some(Box::new(Configuration::new()))

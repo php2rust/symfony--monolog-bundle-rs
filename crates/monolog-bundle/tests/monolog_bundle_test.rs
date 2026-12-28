@@ -146,7 +146,7 @@ fn the_manager_closes_only_the_handlers_already_made() {
     container.set_class_registry(Arc::new(classes));
     MonologBundle::new().build(&mut container).unwrap();
     MonologExtension::new()
-        .load(&[PhpArray::new()], &mut container)
+        .load(&[Value::Array(PhpArray::new())], &mut container)
         .unwrap();
     for name in ["made", "unused"] {
         let definition = Definition::new(Some(CLOSABLE_HANDLER), php_array![name]);

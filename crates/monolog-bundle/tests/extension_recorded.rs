@@ -23,8 +23,8 @@
 use std::path::Path;
 use std::sync::{Arc, LazyLock};
 
+use php_value::Value;
 use php_value::vectors::decode;
-use php_value::{PhpArray, Value};
 use serde_json::{Value as Json, json};
 use symfony_config::FileLocator;
 use symfony_config::composer::set_installed_versions;
@@ -123,7 +123,7 @@ pub fn yaml_container_with(
 
 /// A "test" or "load" container: the case's parameters and definitions,
 /// then `load()`, and for "test" the passes and `compile()`.
-fn build(mode: &str, configs: &[PhpArray], case: &Json) -> Result<ContainerBuilder> {
+fn build(mode: &str, configs: &[Value], case: &Json) -> Result<ContainerBuilder> {
     let mut container = ContainerBuilder::new();
     container.set_class_registry(CLASSES.clone());
     for parameter in case[4].as_array().expect("parameters") {
@@ -176,10 +176,7 @@ fn extension_builds_containers_as_in_php() {
             let Value::Array(configs) = decode(&case[2]).expect("configs") else {
                 panic!("{name}: configs");
             };
-            let configs: Vec<PhpArray> = configs
-                .values()
-                .map(|c| c.as_array().cloned().expect("a config array"))
-                .collect();
+            let configs: Vec<Value> = configs.values().cloned().collect();
             outcome(build(mode, &configs, case))
         };
         if let Some(d) = difference(name, &case[5], &actual) {
