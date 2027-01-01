@@ -22,6 +22,7 @@ mod handler_lifecycle_manager;
 mod monolog_bundle;
 mod object;
 mod php;
+pub mod services;
 
 use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 use symfony_dependency_injection::class_metadata::{ClassMetadata, ClassRegistry};
@@ -39,7 +40,8 @@ const CONFIGURATION_INTERFACE: &str =
 /// They are the `Configuration` that `Extension::getConfiguration()`
 /// looks for next to `MonologExtension`, and the run-time classes the
 /// service definitions name, with their constructors:
-/// `HandlerLifecycleManager` and `FormatterConfigurator`. A class the
+/// `HandlerLifecycleManager`, `FormatterConfigurator` and the classes of
+/// Monolog ([`services`]). A class the
 /// registry already has (a recording of PHP's) keeps its metadata and
 /// gains the constructor.
 pub fn register_classes(registry: &mut ClassRegistry) {
@@ -82,6 +84,7 @@ pub fn register_classes(registry: &mut ClassRegistry) {
         )))
     });
     registry.add_class(configurator);
+    services::register_classes(registry);
 }
 
 /// The registry's metadata of `class`, or a new class declared in `file`.
