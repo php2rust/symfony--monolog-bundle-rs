@@ -1,0 +1,1492 @@
+{
+    "stream": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "stream",
+                    "path": "DIR/app.log"
+                }
+            }
+        },
+        "services": [],
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "[TIME] app.DEBUG: Start of the program {\"name\":\"the program\"} []\n[TIME] app.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\n[TIME] app.ERROR: It failed {\"code\":3} []\n[TIME] app.NOTICE: After the error [] []\n"
+        }
+    },
+    "level": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "level": "notice",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "no_interpolation": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line",
+                    "process_psr_3_messages": false
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of {name} {\"name\":\"the program\"} []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "used_context_removed": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line",
+                    "process_psr_3_messages": {
+                        "remove_used_context_fields": true
+                    }
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program [] []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "fingers_crossed": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "fingers_crossed",
+                    "action_level": "error",
+                    "handler": "nested"
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "fingers_crossed_not_activated": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "fingers_crossed",
+                    "action_level": "critical",
+                    "handler": "nested",
+                    "passthru_level": "notice"
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "fingers_crossed_small_buffer": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "fingers_crossed",
+                    "action_level": "error",
+                    "handler": "nested",
+                    "buffer_size": 1,
+                    "stop_buffering": false
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.ERROR: It failed {\"code\":3} []\n"
+        }
+    },
+    "filter": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "filter",
+                    "min_level": "info",
+                    "max_level": "notice",
+                    "handler": "nested"
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "filter_list": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "filter",
+                    "accepted_levels": [
+                        "debug",
+                        "error"
+                    ],
+                    "handler": "nested"
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} []\napp.ERROR: It failed {\"code\":3} []\n"
+        }
+    },
+    "buffer": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "buffer",
+                    "buffer_size": 2,
+                    "level": "info",
+                    "handler": "nested"
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "buffer_flushed": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "buffer",
+                    "buffer_size": 2,
+                    "flush_on_overflow": true,
+                    "handler": "nested"
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "deduplication": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "deduplication",
+                    "store": "DIR/store",
+                    "handler": "nested"
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n",
+            "store": "TIME:ERROR:It failed\n"
+        }
+    },
+    "group": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "group",
+                    "members": [
+                        "first",
+                        "second"
+                    ],
+                    "formatter": "line"
+                },
+                "first": {
+                    "type": "stream",
+                    "path": "DIR/app.log"
+                },
+                "second": {
+                    "type": "stream",
+                    "path": "DIR/errors.log",
+                    "level": "error"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n",
+            "errors.log": "app.ERROR: It failed {\"code\":3} []\n"
+        }
+    },
+    "whatfailuregroup": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "whatfailuregroup",
+                    "members": [
+                        "first",
+                        "second"
+                    ]
+                },
+                "first": {
+                    "type": "stream",
+                    "path": "/proc/none/app.log"
+                },
+                "second": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "fallbackgroup": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "fallbackgroup",
+                    "members": [
+                        "first",
+                        "second"
+                    ]
+                },
+                "first": {
+                    "type": "stream",
+                    "path": "/proc/none/app.log"
+                },
+                "second": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "rotating_file": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "rotating_file",
+                    "path": "DIR/app.log",
+                    "max_files": 3,
+                    "filename_format": "{date}.{filename}",
+                    "date_format": "Y-m-d",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "DATE.app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.ERROR: It failed {\"code\":3} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "bubble": {
+        "config": {
+            "handlers": {
+                "first": {
+                    "type": "stream",
+                    "path": "DIR/errors.log",
+                    "level": "error",
+                    "bubble": false,
+                    "formatter": "line"
+                },
+                "second": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.NOTICE: After the error [] []\n",
+            "errors.log": "app.ERROR: It failed {\"code\":3} []\n"
+        }
+    },
+    "null": {
+        "config": {
+            "handlers": {
+                "first": {
+                    "type": "null",
+                    "level": "error"
+                },
+                "second": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} []\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} []\napp.NOTICE: After the error [] []\n"
+        }
+    },
+    "channels": {
+        "config": {
+            "channels": [
+                "security",
+                "mail"
+            ],
+            "handlers": {
+                "security": {
+                    "type": "stream",
+                    "path": "DIR/security.log",
+                    "channels": [
+                        "security"
+                    ],
+                    "formatter": "line"
+                },
+                "others": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "channels": [
+                        "!security"
+                    ],
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "info",
+                "one",
+                []
+            ],
+            [
+                "security",
+                "alert",
+                "two",
+                []
+            ],
+            [
+                "mail",
+                "warning",
+                "three",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.INFO: one [] []\nmail.WARNING: three [] []\n",
+            "security.log": "security.ALERT: two [] []\n"
+        }
+    },
+    "json": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "json"
+                }
+            }
+        },
+        "services": {
+            "json": {
+                "class": "Monolog\\Formatter\\JsonFormatter"
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "{\"message\":\"Start of the program\",\"context\":{\"name\":\"the program\"},\"level\":100,\"level_name\":\"DEBUG\",\"channel\":\"app\",\"datetime\":\"TIME\",\"extra\":{}}\n{\"message\":\"A list\",\"context\":{\"list\":[1,2.5,null,true],\"name\":\"é\"},\"level\":200,\"level_name\":\"INFO\",\"channel\":\"app\",\"datetime\":\"TIME\",\"extra\":{}}\n{\"message\":\"It failed\",\"context\":{\"code\":3},\"level\":400,\"level_name\":\"ERROR\",\"channel\":\"app\",\"datetime\":\"TIME\",\"extra\":{}}\n{\"message\":\"After the error\",\"context\":{},\"level\":250,\"level_name\":\"NOTICE\",\"channel\":\"app\",\"datetime\":\"TIME\",\"extra\":{}}\n"
+        }
+    },
+    "logstash": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "logstash"
+                }
+            }
+        },
+        "services": {
+            "logstash": {
+                "class": "Monolog\\Formatter\\LogstashFormatter",
+                "arguments": [
+                    "app",
+                    "host",
+                    "e",
+                    "c"
+                ]
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "{\"@timestamp\":\"TIME\",\"@version\":1,\"host\":\"host\",\"message\":\"Start of the program\",\"type\":\"app\",\"channel\":\"app\",\"level\":\"DEBUG\",\"monolog_level\":100,\"c\":{\"name\":\"the program\"}}\n{\"@timestamp\":\"TIME\",\"@version\":1,\"host\":\"host\",\"message\":\"A list\",\"type\":\"app\",\"channel\":\"app\",\"level\":\"INFO\",\"monolog_level\":200,\"c\":{\"list\":[1,2.5,null,true],\"name\":\"é\"}}\n{\"@timestamp\":\"TIME\",\"@version\":1,\"host\":\"host\",\"message\":\"It failed\",\"type\":\"app\",\"channel\":\"app\",\"level\":\"ERROR\",\"monolog_level\":400,\"c\":{\"code\":3}}\n{\"@timestamp\":\"TIME\",\"@version\":1,\"host\":\"host\",\"message\":\"After the error\",\"type\":\"app\",\"channel\":\"app\",\"level\":\"NOTICE\",\"monolog_level\":250}\n"
+        }
+    },
+    "stacktraces": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "include_stacktraces": true
+                }
+            }
+        },
+        "services": [],
+        "records": [
+            [
+                "app",
+                "info",
+                "two\nlines",
+                {
+                    "text": "a\nb"
+                }
+            ]
+        ],
+        "files": {
+            "app.log": "[TIME] app.INFO: two\nlines {\"text\":\"a\nb\"} []\n"
+        }
+    },
+    "no_stacktraces": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "stream",
+                    "path": "DIR/app.log"
+                }
+            }
+        },
+        "services": [],
+        "records": [
+            [
+                "app",
+                "info",
+                "two\nlines",
+                {
+                    "text": "a\nb"
+                }
+            ]
+        ],
+        "files": {
+            "app.log": "[TIME] app.INFO: two lines {\"text\":\"a\\nb\"} []\n"
+        }
+    },
+    "processors": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%channel%%.%%level_name%%: %%message%% %%context%% %%extra%%\n"
+                ]
+            },
+            "tag": {
+                "class": "Monolog\\Processor\\TagProcessor",
+                "arguments": [
+                    [
+                        "one",
+                        "two"
+                    ]
+                ],
+                "tags": {
+                    "monolog.processor": []
+                }
+            },
+            "tag_of_handler": {
+                "class": "Monolog\\Processor\\TagProcessor",
+                "arguments": [
+                    [
+                        "three"
+                    ]
+                ],
+                "tags": {
+                    "monolog.processor": {
+                        "handler": "main",
+                        "channel": null
+                    }
+                }
+            }
+        },
+        "records": [
+            [
+                "app",
+                "debug",
+                "Start of {name}",
+                {
+                    "name": "the program"
+                }
+            ],
+            [
+                "app",
+                "info",
+                "A list",
+                {
+                    "list": [
+                        1,
+                        2.5,
+                        null,
+                        true
+                    ],
+                    "name": "é"
+                }
+            ],
+            [
+                "app",
+                "error",
+                "It failed",
+                {
+                    "code": 3
+                }
+            ],
+            [
+                "app",
+                "notice",
+                "After the error",
+                []
+            ]
+        ],
+        "files": {
+            "app.log": "app.DEBUG: Start of the program {\"name\":\"the program\"} {\"tags\":[\"three\"]}\napp.INFO: A list {\"list\":[1,2.5,null,true],\"name\":\"é\"} {\"tags\":[\"three\"]}\napp.ERROR: It failed {\"code\":3} {\"tags\":[\"three\"]}\napp.NOTICE: After the error [] {\"tags\":[\"three\"]}\n"
+        }
+    }
+}

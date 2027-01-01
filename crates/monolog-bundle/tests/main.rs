@@ -23,5 +23,6 @@ mod formatter_configurator_test;
 mod logger_channel_pass_test;
 mod monolog_bundle_test;
 mod monolog_extension_test;
+mod run_time_recorded;
 mod service_files_recorded;
 mod yaml_monolog_extension_test;
