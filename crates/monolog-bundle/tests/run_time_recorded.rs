@@ -33,14 +33,14 @@ static DATA: LazyLock<Json> = LazyLock::new(|| {
 });
 
 /// A new directory for the files of a case.
-fn directory(case: &str) -> PathBuf {
+pub fn directory(case: &str) -> PathBuf {
     let directory = env::temp_dir().join(format!("monolog-{}-{case}", process::id()));
     fs::create_dir_all(&directory).expect("the directory");
     directory
 }
 
 /// A recorded value, with `directory` in the place of "DIR".
-fn value(json: &Json, directory: &str) -> Value {
+pub fn value(json: &Json, directory: &str) -> Value {
     match json {
         Json::Null => Value::Null,
         Json::Bool(value) => Value::from(*value),
@@ -66,9 +66,20 @@ fn array(values: &serde_json::Map<String, Json>, directory: &str) -> PhpArray {
 
 /// The compiled container of a case.
 fn container(case: &Json, directory: &str) -> SharedContainer {
+    container_with(case, directory, CLASSES.clone(), |_| {})
+}
+
+/// The compiled container of a case with `classes`, and with what
+/// `prepare` adds before the container is compiled.
+pub fn container_with(
+    case: &Json,
+    directory: &str,
+    classes: Arc<ClassRegistry>,
+    prepare: impl FnOnce(&mut ContainerBuilder),
+) -> SharedContainer {
     installed();
     let mut container = ContainerBuilder::new();
-    container.set_class_registry(CLASSES.clone());
+    container.set_class_registry(classes);
     for (name, parameter) in [
         ("kernel.debug", Value::from(false)),
         ("kernel.environment", Value::from("prod")),
@@ -114,6 +125,7 @@ fn container(case: &Json, directory: &str) -> SharedContainer {
                 .expect("an alias");
         }
     }
+    prepare(&mut container);
     container.compile(false).expect("compile()");
     let container = shared(container);
     lock(&container).set_shared(Arc::downgrade(&container));

@@ -3,9 +3,10 @@
 //! that the service definitions of this bundle call.
 //!
 //! The classes that need a client or a service of another package (Gelf,
-//! Elasticsearch, Redis, mail, Slack and others, and the handlers of
-//! symfony/monolog-bridge) are not here. An application gives such a
-//! service, or its own, with [`handler_value`], [`formatter_value`] and
+//! Elasticsearch, Redis, mail, Slack and others) are not here, and of
+//! symfony/monolog-bridge only the handlers of the console and of the log
+//! server, the formatter of the console and the strategy for HTTP status
+//! codes are. An application gives such a service, or its own, with [`handler_value`], [`formatter_value`] and
 //! [`processor_value`].
 //!
 //! Upstream: none
@@ -16,6 +17,7 @@
 )]
 
 mod arguments;
+mod bridge;
 mod formatters;
 mod handlers;
 mod processors;
@@ -49,13 +51,15 @@ pub(crate) fn register_classes(registry: &mut ClassRegistry) {
     let classes = iter::once((LOGGER, logger))
         .chain(handlers::classes())
         .chain(formatters::classes())
-        .chain(processors::classes());
+        .chain(processors::classes())
+        .chain(bridge::classes());
     for (class, constructor) in classes {
         if registry.class(class).is_none() {
             add_unknown_class(registry, class);
         }
         add_class(registry, class, &[], constructor);
     }
+    bridge::declare_listeners(registry);
 }
 
 /// Adds `class` with what the bundle asks of it: its interfaces, and
@@ -64,8 +68,14 @@ fn add_unknown_class(registry: &mut ClassRegistry, class: &str) {
     let interfaces = interfaces(class);
     add_interfaces(registry, interfaces);
     let path = class.replace('\\', "/");
+    let file = class
+        .strip_prefix("Symfony\\Bridge\\Monolog\\")
+        .map_or_else(
+            || format!("monolog/monolog/src/{path}.php"),
+            |class| format!("symfony/monolog-bridge/{}.php", class.replace('\\', "/")),
+        );
     let mut metadata = ClassMetadata::class(class)
-        .with_file(&format!("vendor://monolog/monolog/src/{path}.php"))
+        .with_file(&format!("vendor://{file}"))
         .with_interfaces(interfaces);
     if class == LOGGER || interfaces.contains(&handlers::PROCESSABLE_INTERFACE) {
         metadata = metadata.with_method(MethodMetadata::public("pushProcessor"));
@@ -80,8 +90,8 @@ fn interfaces(class: &str) -> &'static [&'static str] {
         "Monolog\\Handler\\NullHandler" | "Monolog\\Handler\\NoopHandler" => &[HANDLER_INTERFACE],
         "Monolog\\Processor\\UidProcessor" => &[PROCESSOR_INTERFACE, RESETTABLE_INTERFACE],
         _ if class.starts_with("Monolog\\Processor\\") => &[PROCESSOR_INTERFACE],
-        _ if class.starts_with("Monolog\\Formatter\\") => &[FORMATTER_INTERFACE],
-        _ if class.starts_with("Monolog\\Handler\\FingersCrossed\\") => {
+        _ if class.contains("Monolog\\Formatter\\") => &[FORMATTER_INTERFACE],
+        _ if class.contains("Monolog\\Handler\\FingersCrossed\\") => {
             &[handlers::STRATEGY_INTERFACE]
         }
         _ => &[

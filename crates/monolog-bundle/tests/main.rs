@@ -13,6 +13,7 @@
 )]
 
 mod add_processors_pass_test;
+mod bridge_recorded;
 mod common;
 mod configuration_recorded;
 mod configuration_test;

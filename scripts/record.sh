@@ -9,7 +9,7 @@
 # dependencies from a Composer install of oracle/composer.json, made in
 # upstream/oracle-vendor/ with the composer:2 image on first use.
 #
-# Targets: configuration, services, extension, run_time
+# Targets: configuration, services, extension, run_time, bridge
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
@@ -50,5 +50,6 @@ case "$target" in
     services) record services services.json ;;
     extension) record extension extension.json ;;
     run_time) record run_time run_time.json ;;
+    bridge) record bridge bridge.json ;;
     *) echo "unknown target: $target" >&2; exit 2 ;;
 esac
