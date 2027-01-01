@@ -27,8 +27,14 @@ php2rs-compatibility-tools = { workspace = true, features = ["value"] }
 symfony-config = { workspace = true }
 symfony-console = { workspace = true }
 symfony-dependency-injection = { workspace = true }
+# The console handler listens to the events of the console.
+symfony-event-dispatcher = { workspace = true, features = ["dependency-injection"] }
 symfony-finder = { workspace = true }
+# The request stack of HttpCodeActivationStrategy.
+symfony-http-foundation = { workspace = true }
 symfony-http-kernel = { workspace = true }
+# The handlers, the formatter and the activation strategy of the bridge.
+symfony-monolog-bridge = { workspace = true }
 sha1 = { workspace = true }
 
 [dev-dependencies]

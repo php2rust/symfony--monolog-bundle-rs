@@ -1,0 +1,1160 @@
+{
+    "quiet": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console"
+                }
+            }
+        },
+        "services": {},
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "error",
+                "Before",
+                []
+            ],
+            [
+                "command",
+                16
+            ],
+            [
+                "log",
+                "debug",
+                "Debug {name}",
+                {
+                    "name": "x"
+                }
+            ],
+            [
+                "log",
+                "info",
+                "Info",
+                []
+            ],
+            [
+                "log",
+                "notice",
+                "Notice",
+                {
+                    "list": [
+                        1,
+                        "two"
+                    ]
+                }
+            ],
+            [
+                "log",
+                "warning",
+                "Warning",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Error",
+                []
+            ],
+            [
+                "log",
+                "critical",
+                "Critical",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            "TIME ERROR     [app] Error\nTIME CRITICAL  [app] Critical\n"
+        ],
+        "files": {}
+    },
+    "normal": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console"
+                }
+            }
+        },
+        "services": {},
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "error",
+                "Before",
+                []
+            ],
+            [
+                "command",
+                32
+            ],
+            [
+                "log",
+                "debug",
+                "Debug {name}",
+                {
+                    "name": "x"
+                }
+            ],
+            [
+                "log",
+                "info",
+                "Info",
+                []
+            ],
+            [
+                "log",
+                "notice",
+                "Notice",
+                {
+                    "list": [
+                        1,
+                        "two"
+                    ]
+                }
+            ],
+            [
+                "log",
+                "warning",
+                "Warning",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Error",
+                []
+            ],
+            [
+                "log",
+                "critical",
+                "Critical",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            "TIME WARNING   [app] Warning\nTIME ERROR     [app] Error\nTIME CRITICAL  [app] Critical\n"
+        ],
+        "files": {}
+    },
+    "verbose": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console"
+                }
+            }
+        },
+        "services": {},
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "error",
+                "Before",
+                []
+            ],
+            [
+                "command",
+                64
+            ],
+            [
+                "log",
+                "debug",
+                "Debug {name}",
+                {
+                    "name": "x"
+                }
+            ],
+            [
+                "log",
+                "info",
+                "Info",
+                []
+            ],
+            [
+                "log",
+                "notice",
+                "Notice",
+                {
+                    "list": [
+                        1,
+                        "two"
+                    ]
+                }
+            ],
+            [
+                "log",
+                "warning",
+                "Warning",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Error",
+                []
+            ],
+            [
+                "log",
+                "critical",
+                "Critical",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            "TIME NOTICE    [app] Notice [\"list\" => [1,\"two\"]]\nTIME WARNING   [app] Warning\nTIME ERROR     [app] Error\nTIME CRITICAL  [app] Critical\n"
+        ],
+        "files": {}
+    },
+    "very_verbose": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console"
+                }
+            }
+        },
+        "services": {},
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "error",
+                "Before",
+                []
+            ],
+            [
+                "command",
+                128
+            ],
+            [
+                "log",
+                "debug",
+                "Debug {name}",
+                {
+                    "name": "x"
+                }
+            ],
+            [
+                "log",
+                "info",
+                "Info",
+                []
+            ],
+            [
+                "log",
+                "notice",
+                "Notice",
+                {
+                    "list": [
+                        1,
+                        "two"
+                    ]
+                }
+            ],
+            [
+                "log",
+                "warning",
+                "Warning",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Error",
+                []
+            ],
+            [
+                "log",
+                "critical",
+                "Critical",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            "TIME INFO      [app] Info\nTIME NOTICE    [app] Notice [\"list\" => [1,\"two\"]]\nTIME WARNING   [app] Warning\nTIME ERROR     [app] Error\nTIME CRITICAL  [app] Critical\n"
+        ],
+        "files": {}
+    },
+    "debug": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console"
+                }
+            }
+        },
+        "services": {},
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "error",
+                "Before",
+                []
+            ],
+            [
+                "command",
+                256
+            ],
+            [
+                "log",
+                "debug",
+                "Debug {name}",
+                {
+                    "name": "x"
+                }
+            ],
+            [
+                "log",
+                "info",
+                "Info",
+                []
+            ],
+            [
+                "log",
+                "notice",
+                "Notice",
+                {
+                    "list": [
+                        1,
+                        "two"
+                    ]
+                }
+            ],
+            [
+                "log",
+                "warning",
+                "Warning",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Error",
+                []
+            ],
+            [
+                "log",
+                "critical",
+                "Critical",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            "TIME DEBUG     [app] Debug x\n[\n  \"name\" => \"x\"\n]\nTIME INFO      [app] Info\nTIME NOTICE    [app] Notice\n[\n  \"list\" => [\n    1,\n    \"two\"\n  ]\n]\nTIME WARNING   [app] Warning\nTIME ERROR     [app] Error\nTIME CRITICAL  [app] Critical\n"
+        ],
+        "files": {}
+    },
+    "silent": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console"
+                }
+            }
+        },
+        "services": {},
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "error",
+                "Before",
+                []
+            ],
+            [
+                "command",
+                8
+            ],
+            [
+                "log",
+                "debug",
+                "Debug {name}",
+                {
+                    "name": "x"
+                }
+            ],
+            [
+                "log",
+                "info",
+                "Info",
+                []
+            ],
+            [
+                "log",
+                "notice",
+                "Notice",
+                {
+                    "list": [
+                        1,
+                        "two"
+                    ]
+                }
+            ],
+            [
+                "log",
+                "warning",
+                "Warning",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Error",
+                []
+            ],
+            [
+                "log",
+                "critical",
+                "Critical",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            ""
+        ],
+        "files": {}
+    },
+    "verbosity_levels": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console",
+                    "verbosity_levels": {
+                        "VERBOSITY_NORMAL": "info"
+                    }
+                }
+            }
+        },
+        "services": {},
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "error",
+                "Before",
+                []
+            ],
+            [
+                "command",
+                32
+            ],
+            [
+                "log",
+                "debug",
+                "Debug {name}",
+                {
+                    "name": "x"
+                }
+            ],
+            [
+                "log",
+                "info",
+                "Info",
+                []
+            ],
+            [
+                "log",
+                "notice",
+                "Notice",
+                {
+                    "list": [
+                        1,
+                        "two"
+                    ]
+                }
+            ],
+            [
+                "log",
+                "warning",
+                "Warning",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Error",
+                []
+            ],
+            [
+                "log",
+                "critical",
+                "Critical",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            "TIME INFO      [app] Info\nTIME NOTICE    [app] Notice [\"list\" => [1,\"two\"]]\nTIME WARNING   [app] Warning\nTIME ERROR     [app] Error\nTIME CRITICAL  [app] Critical\n"
+        ],
+        "files": {}
+    },
+    "formatter_options": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console",
+                    "console_formatter_options": {
+                        "format": "%%level_name%% %%message%%%%context%%\n",
+                        "level_name_format": "[%s]"
+                    }
+                }
+            }
+        },
+        "services": {},
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "error",
+                "Before",
+                []
+            ],
+            [
+                "command",
+                128
+            ],
+            [
+                "log",
+                "debug",
+                "Debug {name}",
+                {
+                    "name": "x"
+                }
+            ],
+            [
+                "log",
+                "info",
+                "Info",
+                []
+            ],
+            [
+                "log",
+                "notice",
+                "Notice",
+                {
+                    "list": [
+                        1,
+                        "two"
+                    ]
+                }
+            ],
+            [
+                "log",
+                "warning",
+                "Warning",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Error",
+                []
+            ],
+            [
+                "log",
+                "critical",
+                "Critical",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            "[INFO] Info\n[NOTICE] Notice [\"list\" => [1,\"two\"]]\n[WARNING] Warning\n[ERROR] Error\n[CRITICAL] Critical\n"
+        ],
+        "files": {}
+    },
+    "formatter_service": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console",
+                    "formatter": "console_line"
+                }
+            }
+        },
+        "services": {
+            "console_line": {
+                "class": "Symfony\\Bridge\\Monolog\\Formatter\\ConsoleFormatter",
+                "arguments": [
+                    {
+                        "format": "%%message%% %%context%%\n"
+                    }
+                ]
+            }
+        },
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "error",
+                "Before",
+                []
+            ],
+            [
+                "command",
+                64
+            ],
+            [
+                "log",
+                "debug",
+                "Debug {name}",
+                {
+                    "name": "x"
+                }
+            ],
+            [
+                "log",
+                "info",
+                "Info",
+                []
+            ],
+            [
+                "log",
+                "notice",
+                "Notice",
+                {
+                    "list": [
+                        1,
+                        "two"
+                    ]
+                }
+            ],
+            [
+                "log",
+                "warning",
+                "Warning",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Error",
+                []
+            ],
+            [
+                "log",
+                "critical",
+                "Critical",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            "Notice  \u001b[0;38;5;208m[\u001b[m\u001b[0;38;5;208m\"\u001b[38;5;113mlist\u001b[0;38;5;208m\" => [\u001b[m\u001b[0;38;5;208m\u001b[1;38;5;38m1\u001b[0;38;5;208m,\u001b[m\u001b[0;38;5;208m\"\u001b[1;38;5;113mtwo\u001b[0;38;5;208m\"\u001b[m\u001b[0;38;5;208m]\u001b[m\u001b[0;38;5;208m]\u001b[m\nWarning \nError \nCritical \n"
+        ],
+        "files": {}
+    },
+    "interactive_only": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console",
+                    "interactive_only": true
+                }
+            }
+        },
+        "services": {},
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "error",
+                "Before",
+                []
+            ],
+            [
+                "command",
+                64
+            ],
+            [
+                "log",
+                "debug",
+                "Debug {name}",
+                {
+                    "name": "x"
+                }
+            ],
+            [
+                "log",
+                "info",
+                "Info",
+                []
+            ],
+            [
+                "log",
+                "notice",
+                "Notice",
+                {
+                    "list": [
+                        1,
+                        "two"
+                    ]
+                }
+            ],
+            [
+                "log",
+                "warning",
+                "Warning",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Error",
+                []
+            ],
+            [
+                "log",
+                "critical",
+                "Critical",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            "TIME NOTICE    [app] Notice [\"list\" => [1,\"two\"]]\nTIME WARNING   [app] Warning\nTIME ERROR     [app] Error\nTIME CRITICAL  [app] Critical\n"
+        ],
+        "files": {}
+    },
+    "nested_command": {
+        "config": {
+            "handlers": {
+                "console": {
+                    "type": "console"
+                }
+            }
+        },
+        "services": {},
+        "path": null,
+        "steps": [
+            [
+                "command",
+                32
+            ],
+            [
+                "command",
+                256
+            ],
+            [
+                "log",
+                "warning",
+                "Inner",
+                []
+            ],
+            [
+                "log",
+                "info",
+                "Hidden",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "warning",
+                "Outer",
+                []
+            ],
+            [
+                "terminate"
+            ],
+            [
+                "log",
+                "error",
+                "After",
+                []
+            ]
+        ],
+        "outputs": [
+            "TIME WARNING   [app] Inner\nTIME WARNING   [app] Outer\n",
+            ""
+        ],
+        "files": {}
+    },
+    "excluded_code": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "fingers_crossed",
+                    "action_level": "error",
+                    "handler": "nested",
+                    "excluded_http_codes": [
+                        404,
+                        405
+                    ]
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%level_name%%: %%message%%\n"
+                ]
+            }
+        },
+        "path": "/",
+        "steps": [
+            [
+                "log",
+                "info",
+                "Request",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Failure",
+                {
+                    "status": 404
+                }
+            ]
+        ],
+        "outputs": [],
+        "files": {}
+    },
+    "other_code": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "fingers_crossed",
+                    "action_level": "error",
+                    "handler": "nested",
+                    "excluded_http_codes": [
+                        404,
+                        405
+                    ]
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%level_name%%: %%message%%\n"
+                ]
+            }
+        },
+        "path": "/",
+        "steps": [
+            [
+                "log",
+                "info",
+                "Request",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Failure",
+                {
+                    "status": 500
+                }
+            ]
+        ],
+        "outputs": [],
+        "files": {
+            "app.log": "INFO: Request\nERROR: Failure\n"
+        }
+    },
+    "excluded_address": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "fingers_crossed",
+                    "action_level": "error",
+                    "handler": "nested",
+                    "excluded_http_codes": [
+                        {
+                            "400": [
+                                "^/foo",
+                                "^/bar"
+                            ]
+                        }
+                    ]
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%level_name%%: %%message%%\n"
+                ]
+            }
+        },
+        "path": "/foo",
+        "steps": [
+            [
+                "log",
+                "info",
+                "Request",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Failure",
+                {
+                    "status": 400
+                }
+            ]
+        ],
+        "outputs": [],
+        "files": {}
+    },
+    "other_address": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "fingers_crossed",
+                    "action_level": "error",
+                    "handler": "nested",
+                    "excluded_http_codes": [
+                        {
+                            "400": [
+                                "^/foo",
+                                "^/bar"
+                            ]
+                        }
+                    ]
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%level_name%%: %%message%%\n"
+                ]
+            }
+        },
+        "path": "/other",
+        "steps": [
+            [
+                "log",
+                "info",
+                "Request",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Failure",
+                {
+                    "status": 400
+                }
+            ]
+        ],
+        "outputs": [],
+        "files": {
+            "app.log": "INFO: Request\nERROR: Failure\n"
+        }
+    },
+    "no_exception": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "fingers_crossed",
+                    "action_level": "error",
+                    "handler": "nested",
+                    "excluded_http_codes": [
+                        404
+                    ]
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%level_name%%: %%message%%\n"
+                ]
+            }
+        },
+        "path": "/",
+        "steps": [
+            [
+                "log",
+                "info",
+                "Request",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Failure",
+                []
+            ]
+        ],
+        "outputs": [],
+        "files": {
+            "app.log": "INFO: Request\nERROR: Failure\n"
+        }
+    },
+    "no_request": {
+        "config": {
+            "handlers": {
+                "main": {
+                    "type": "fingers_crossed",
+                    "action_level": "error",
+                    "handler": "nested",
+                    "excluded_http_codes": [
+                        404
+                    ]
+                },
+                "nested": {
+                    "type": "stream",
+                    "path": "DIR/app.log",
+                    "formatter": "line"
+                }
+            }
+        },
+        "services": {
+            "line": {
+                "class": "Monolog\\Formatter\\LineFormatter",
+                "arguments": [
+                    "%%level_name%%: %%message%%\n"
+                ]
+            }
+        },
+        "path": null,
+        "steps": [
+            [
+                "log",
+                "info",
+                "Request",
+                []
+            ],
+            [
+                "log",
+                "error",
+                "Failure",
+                {
+                    "status": 404
+                }
+            ]
+        ],
+        "outputs": [],
+        "files": {
+            "app.log": "INFO: Request\nERROR: Failure\n"
+        }
+    }
+}

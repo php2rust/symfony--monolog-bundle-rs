@@ -27,6 +27,8 @@ use php2rs_compatibility_tools::value::value::{PhpObject, Thrown};
 use php2rs_compatibility_tools::value::{PhpArray, Value};
 use symfony_dependency_injection::bundle_support::service::Service;
 use symfony_dependency_injection::exception::{Result, from_thrown};
+use symfony_event_dispatcher::Callable;
+use symfony_monolog_bridge::handler::{ConsoleHandler, console_handler};
 
 use super::arguments::{Arguments, level_of, method_type_error, string, thrown};
 use super::formatters::{FORMATTER_INTERFACE, formatter_of, own_formatter};
@@ -39,6 +41,8 @@ pub(super) const PROCESSABLE_INTERFACE: &str = "Monolog\\Handler\\ProcessableHan
 const FORMATTABLE_INTERFACE: &str = "Monolog\\Handler\\FormattableHandlerInterface";
 pub(super) const STRATEGY_INTERFACE: &str =
     "Monolog\\Handler\\FingersCrossed\\ActivationStrategyInterface";
+const EVENT_SUBSCRIBER_INTERFACE: &str =
+    "Symfony\\Component\\EventDispatcher\\EventSubscriberInterface";
 const ERROR_LEVEL_STRATEGY: &str = "Monolog\\Handler\\FingersCrossed\\ErrorLevelActivationStrategy";
 const CHANNEL_LEVEL_STRATEGY: &str =
     "Monolog\\Handler\\FingersCrossed\\ChannelLevelActivationStrategy";
@@ -58,6 +62,8 @@ enum Own {
     /// `setFormatter()` of a group: it is not a
     /// `FormattableHandlerInterface`.
     Group(SetFormatter),
+    /// The events of the console that the handler listens to.
+    Console(Arc<ConsoleHandler>),
 }
 
 /// A handler as a PHP object.
@@ -143,6 +149,8 @@ impl PhpObject for HandlerObject {
         ) || (self.handler.as_processable().is_some() && is_one_of(class, &[PROCESSABLE_INTERFACE]))
             || (self.handler.as_formattable().is_some()
                 && is_one_of(class, &[FORMATTABLE_INTERFACE]))
+            || (matches!(self.own, Own::Console(_))
+                && is_one_of(class, &[EVENT_SUBSCRIBER_INTERFACE]))
     }
 
     fn methods(&self) -> Vec<String> {
@@ -154,7 +162,7 @@ impl PhpObject for HandlerObject {
             methods.extend(["setFormatter", "getFormatter"]);
         }
         match self.own {
-            Own::Nothing => {}
+            Own::Nothing | Own::Console(_) => {}
             Own::Rotating(_) => methods.push("setFilenameFormat"),
             Own::Group(_) => methods.push("setFormatter"),
         }
@@ -196,6 +204,26 @@ fn object(class: &str, handler: SharedHandler, own: Own) -> Value {
 pub fn handler_of(value: &Value) -> Option<SharedHandler> {
     let object = value.as_object()?.downcast_ref::<HandlerObject>()?;
     Some(Arc::clone(&object.handler))
+}
+
+/// A `ConsoleHandler` as a service.
+pub(super) fn console_handler_value(handler: ConsoleHandler) -> Value {
+    let handler = Arc::new(handler);
+    object(
+        console_handler::CLASS,
+        Arc::clone(&handler) as _,
+        Own::Console(handler),
+    )
+}
+
+/// What the event dispatcher of a container calls for a handler that
+/// listens to events.
+pub(super) fn listener_of(value: &Value) -> Option<Arc<dyn Callable>> {
+    let object = value.as_object()?.downcast_ref::<HandlerObject>()?;
+    match &object.own {
+        Own::Console(handler) => Some(Arc::clone(handler) as _),
+        _ => None,
+    }
 }
 
 /// `new $class(...$arguments)`.
@@ -286,7 +314,7 @@ pub(super) fn classes() -> impl Iterator<Item = (&'static str, super::Constructo
 }
 
 /// The service of a handler whose constructor can throw.
-fn made(
+pub(super) fn made(
     arguments: Arguments<'_>,
     handler: StdResult<impl HandlerInterface + 'static, Thrown>,
 ) -> Result<Value> {
@@ -480,6 +508,8 @@ pub fn strategy_value(class: &str, strategy: Arc<dyn ActivationStrategyInterface
 }
 
 /// The activation strategy of a service.
-fn activation_strategy_of(value: &Value) -> Option<Arc<dyn ActivationStrategyInterface>> {
+pub(super) fn activation_strategy_of(
+    value: &Value,
+) -> Option<Arc<dyn ActivationStrategyInterface>> {
     Service::<Arc<dyn ActivationStrategyInterface>>::of(value).cloned()
 }

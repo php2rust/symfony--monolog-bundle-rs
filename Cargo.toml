@@ -22,6 +22,9 @@ symfony-finder = { package = "php2rs-rustfony-finder", version = "0.1.0", git = 
 symfony-http-kernel = { package = "php2rs-rustfony-http-kernel", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-deprecation-contracts = { package = "php2rs-rustfony-deprecation-contracts", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-console = { package = "php2rs-rustfony-console", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-event-dispatcher = { package = "php2rs-rustfony-event-dispatcher", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-http-foundation = { package = "php2rs-rustfony-http-foundation", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-monolog-bridge = { package = "php2rs-rustfony-monolog-bridge", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 
 # monolog/monolog (php2rust/Seldaek--monolog-rs).
 monolog = { package = "php2rs-seldaek-monolog", version = "0.1.0", git = "https://github.com/php2rust/Seldaek--monolog-rs", branch = "main" }
